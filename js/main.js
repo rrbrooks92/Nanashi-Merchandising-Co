@@ -219,7 +219,7 @@ function renderCart() {
         const row = document.createElement('li');
 
         const image = document.createElement('img');
-        image.src = '../${item.images[0].src}';
+        image.src = `../${item.images[0].src}`;
         image.alt = item.alt;
 
         const name = document.createElement('h2');
@@ -243,6 +243,84 @@ function renderCart() {
 }
 
 renderCart();
+// listener for the place order button.
+const ORDERS_STORAGE_KEY = 'nanashi_orders'; 
+
+function placeOrder() {
+    const cart =  JSON.parse(localStorage.getItem(CART_STORAGE_KEY)) || [];
+    if (cart.length === 0) {
+        return;
+    }
+
+const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
+
+orders.unshift({
+    id: `order-${Date.now()}`,
+    items: cart,
+    status: 'processing',
+    placedAt: new Date().toLocaleString()
+});
+
+localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+localStorage.removeItem(CART_STORAGE_KEY);
+localStorage.setItem(CART_STORAGE_KEY, '[]');
+window.location.href = 'orderstatus.html';
+}
+
+function renderOrders() {
+    const list = document.querySelector('#order-list');
+    if (!list) {
+        return;
+    }
+
+    const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+    const emptyMessage = document.querySelector('#no-orders');
+    list.replaceChildren();
+
+    if (emptyMessage) {
+        emptyMessage.hidden = orders.length > 0;
+    }
+
+    orders.forEach(order => {
+        const orderItem = document.createElement('li');
+
+        const title = document.createElement('h2');
+        title.textContent = `Order ID: ${order.id}`;
+
+        const date = document.createElement('p');
+        date.textContent = `Placed At: ${order.placedAt}`;
+
+        const itemsList = document.createElement('ul');
+
+        order.items.forEach(item => {
+            const row = document.createElement('li');
+
+            const image = document.createElement('img');
+            image.src = `../${item.images[0].src}`;
+            image.alt = item.alt;
+
+            const name = document.createElement('h3');
+            name.textContent = item.name;
+
+            const quantity = document.createElement('p');
+            quantity.textContent = `Quantity: ${item.quantity}`;
+
+            row.append(image, name, quantity);
+            itemsList.appendChild(row);
+        });
+
+        orderItem.append(title, date, itemsList);
+        list.appendChild(orderItem);
+    });
+}
+
+const placeOrderButton = document.querySelector('#place-order');
+if (placeOrderButton) {
+    placeOrderButton.addEventListener('click', placeOrder);
+}
+
+renderOrders();
+
 //List of Companies
 //Format of Company
 //Company[
@@ -252,5 +330,3 @@ renderCart();
 //]
 //Tag Calls
 //Company - ".Company"
-
-//Adding Companies to Page
