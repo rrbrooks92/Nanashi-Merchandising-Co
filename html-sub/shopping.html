@@ -3,20 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/style.css">
-    <script src="../js/main.js" defer></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+        rel="stylesheet" 
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+        crossorigin="anonymous">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+        integrity= "sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
+        crossorigin="anonymous" defer></script>
+    <script src="js/main.js" defer></script>
     <title>Shopping Page | Nanashi Merchandising</title>
 
 </head>
 <body>
-    <header>
-        <a href="../index.html">Nanashi Merchandising Co.</a>
+        <header>
+        <!--navbar set up for it to be usable on mobile and desktop with breakpoints.-->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html">Nanashi Merchandising Co.</a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="../index.html">Home</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="shopping.html">Shopping Cart</a></li>
+                        <li class="nav-item"><a class="nav-link" href="orderstatus.html">Order Status</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                        <!--Settings Button - a pop up widget from the right side of the screen with settings-->
+                        <li class="nav-item"><img class = "img-thumbnail" style="width: 40px; height: 40px; object-fit: cover;"src="assets/images/placeholder.png" alt="Placeholder Picture"></li>
+                        <!--Profile Button - a pop up widget from the right side of the screen with profile options-->
+                        <li class="nav-item"><img class = "img-thumbnail" style="width: 40px; height: 40px; object-fit: cover;"src="assets/images/placeholder.png" alt="Placeholder Picture"></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </nav>
     </header>
     <main>
         <h1>Shopping Cart</h1>
         <p id="empty-cart">Your cart is empty.</p>
         <ul id="cart-items"></ul>
         <button id="place-order" type="button">Place Order</button>
+    </article>
     </main>
 </body>
 </html>

@@ -1,7 +1,11 @@
 #shopping-products,
+#companies{
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+#shopping-products,
 #main-products {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.5rem;
     list-style: none;
     padding: 1rem;
@@ -18,6 +22,18 @@
 #main-products .Product img {
     width: 100%;
     height: 200px;
+    object-fit: cover;
+}
+
+#companies{
+    padding: 1rem;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+#companies .Company img{
+    width: 10rem;
+    height: 10rem;
     object-fit: cover;
 }
 

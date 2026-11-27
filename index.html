@@ -6,11 +6,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+        rel="stylesheet" 
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+        crossorigin="anonymous">
 
     <link rel="stylesheet" href="css/style.css">
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+        integrity= "sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
+        crossorigin="anonymous" defer></script>
     <script src="js/main.js" defer></script>
 
     <title>Nanashi Merchandising Co.</title>
@@ -41,183 +46,39 @@
                         <li class="nav-item"><a class="nav-link" href="html-sub/shopping.html">Shopping Cart</a></li>
                         <li class="nav-item"><a class="nav-link" href="html-sub/orderstatus.html">Order Status</a></li>
                         <li class="nav-item"><a class="nav-link" href="html-sub/about.html">About Us</a></li>
+                        <!--Settings Button - a pop up widget from the right side of the screen with settings-->
+                        <li class="nav-item"><img class = "img-thumbnail" style="width: 40px; height: 40px; object-fit: cover;"src="assets/images/placeholder.png" alt="Placeholder Picture"></li>
+                        <!--Profile Button - a pop up widget from the right side of the screen with profile options-->
+                        <li class="nav-item"><img class = "img-thumbnail" style="width: 40px; height: 40px; object-fit: cover;"src="assets/images/placeholder.png" alt="Placeholder Picture"></li>
                     </ul>
                 </div>
             </div>
         </nav>
     </nav>
-
-
-        <!--Settings Button - a pop up widget from the right side of the screen with settings-->
-        <img src="assets/images/placeholder.png" alt="Placeholder Picture">
-        <!--Profile Button - a pop up widget from the right side of the screen with profile options-->
-        <img src="assets/images/placeholder.png" alt="Placeholder Picture">
     </header>
 
     <!--Page content - changes dynamically-->
     <!--Welcome Page-->
-    <article id = "Welcome_Page">
+    <article class = "container-fluid" id = "Welcome_Page">
         <!--Column 1 Row 1-->
         <!--Welcome Text-->
-        <h1>Welcome to Nanashi Merchandising Co.!</h1>
+        <h1 class = "row">Welcome to Nanashi Merchandising Co.!</h1>
         <!--Column 1 Row 2-->
         <!--Scrollable Horizontal Block List of Popular Products-->
         <!--1 Row, Limited Columns that loop back to beginning of list-->
-        <ol id="main-products"></ol>
+        <ul class = "row flex-nowrap overflow-scroll" id="main-products">
+        </ul>
         <!--Column 1 Row 3-->
         <!--Scollable Vertical Block List of Companies that use us-->
         <!--2 Columns max, Unlimited Rows-->
-        <ol>
-            <!--companies-->
-            <!--Column 1 Row 1-->
-            <li class = "Company">
-                <!--company logo-->
-                <img src="assets/images/placeholder.png" alt="Placeholder Picture">
-                <!--company name and description-->
-                <h2>Company Name</h2>
-                <p>Company Description</p>
-            </li>
-            <!--Column 2 Row 1-->
-            <li class = "Company">
-                <!--company logo-->
-                <img src="assets/images/placeholder.png" alt="Placeholder Picture">
-                <!--company name and description-->
-                <h2>Company Name</h2>
-                <p>Company Description</p>
-            </li>
-        </ol>
+        <ol class = "row justify-content-center" id="companies"></ol>
     </article>
 
     <!--Shopping Page-->
-    <article id = "Shopping_Page">
-        <!--Scrollable vertical view of all products-->
-        <!--4 Columns max, unlimited Rows-->
-        <ol id="shopping-products"></ol>
-    </article>
-
-    <!--Item Page-->
-    <article id = "Item_Page">
-        <!--selected item-->
-        <!--Column 1 Row 1-->
-        <!--maximized photo-->
-        <!--Column 1 Row 1-->
-        <img src="assets/images/placeholder.png" alt="Placeholder Picture">
-        <!--horizontal scrollbar of alternate views of item-->
-        <!--Column 1 Row 2-->
-        <ol>
-            <!--maximized photo at smaller size-->
-            <li>
-                <img src="assets/images/placeholder.png" alt="Placeholder Picture">
-            </li>
-            <!--other images at smaller size-->
-            <li>
-                <img src="assets/images/placeholder.png" alt="Placeholder Picture">
-            </li>
-        </ol>
-        <!--small order button - maximizes to pop up form from bottom of screen-->
-        <!--Column 1 Row 3-->
-        <p class = "Order_Form">Order Button</p>
-        <!--scrollable vertical item name and description-->
-        <!--Column 2 Row 1-->
-        <h2>Item Name</h2>
-        <p>Item Description</p>
-        <!--other items-->
-        <!--Column 1 Row 2-->
-        <!--scrollable vertical view of other items-->
-        <!--2 Column max, unlimited Row-->
-        <!--Column 1 Row 1-->
-        <ol>
-            <!--items-->
-            <!--Column 1 Row 1-->
-            <li class = "Product">
-                <!--item image-->
-                <img src="assets/images/placeholder.png" alt="Placeholder Picture">
-                <!--item name description-->
-                <h2>Item Name</h2>
-                <p>Item Description</p>
-            </li>
-            <!--Column 2 Row 1-->
-            <li class = "Product">
-                <!--item image-->
-                <img src="assets/images/placeholder.png" alt="Placeholder Picture">
-                <!--item name description-->
-                <h2>Item Name</h2>
-                <p>Item Description</p>
-            </li>
-        </ol>
-        <!--Order form - maximizes to pop up form from bottom of screen-->
-        <!--this is the info in the form that pops up, but before then the whole form acts like a button for the pop up-->
-        <!--Column 2 Row 1-->
-        <form class = "Order_From">
-            <!--Exit Button-->
-            <!--Item Information - Img, name, description-->
-            <!--Quantity-->
-            <!--Add to Cart/Submit Button-->
-        </form>
-    </article>
-
-    <!--About Us Page-->
-    <article id = "About_Us_Page">
-        <!--Column 1 Row 1-->
-        <!--Company Logo-->
-        <img src="assets/images/placeholder.png" alt="Placeholder Picture">
-        <!--Wrapped About us Text-->
-        <p>About Us Text</p>
-    </article>
-
-    <!--Order Status Page-->
-    <article id = "Order_Status_Page">
-        <!--Past Orders-->
-        <!--Column 1 Row 1-->
-        <!--Orders List-->
-        <ol>
-            <!--Header-->
-            <!--Column 1 Row 1-->
-            <!--1 Column max, unlimited Rows-->
-            <li>
-                <h2>Order</h2>
-                <h2>Description</h2>
-                <h2>Quantity</h2>
-                <h2>Price Paid</h2>
-                <h2>Location/Delivered</h2>
-                <h2>Suspected Arrival Date/Date Arrived</h2>
-            </li>
-            <!--Scrollable Orders-->
-            <!--Column 1 Row 2-->
-            <li class = "Order_Item">
-                <!--item image-->
-                <img src="assets/images/placeholder.png" alt="Placeholder Picture">
-                <!--item name description-->
-                <h2>Item Name</h2>
-                <p>Item Description</p>
-                <p>Quantity</p>
-                <p>Price Paid</p>
-                <p>Location/Delievered</p>
-                <p>Suspected Arrival Date/Date Arrived</p>
-            </li>
-        </ol>
-        <!--Items-->
-        <!--Column 2 Row 1-->
-        <!--1 Column Max, Unlimited Rows-->
-        <ol>
-            <!--Column 1 Row 1-->
-            <li class = "Product">
-                <!--item image-->
-                <img src="assets/images/placeholder.png" alt="Placeholder Picture">
-                <!--item name description-->
-                <h2>Item Name</h2>
-                <p>Item Description</p>
-            </li>
-            <!--Column 1 Row 2-->
-            <li class = "Product">
-                <!--item image-->
-                <img src="assets/images/placeholder.png" alt="Placeholder Picture">
-                <!--item name description-->
-                <h2>Item Name</h2>
-                <p>Item Description</p>
-            </li>
-        </ol>
-    </article>
+    <article class = "container-fluid" id = "Shopping_Page">
+    <!--Scrollable vertical view of all products-->
+    <!--4 Columns max, unlimited Rows-->
+    <ol class = "row justify-content-center" id="shopping-products"></ol>
 
     <!--footer-->
     <!--Shown on all pages, Contact Information, About Us Link-->

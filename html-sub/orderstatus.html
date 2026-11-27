@@ -3,15 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/style.css">
-    <script src="../js/main.js" defer></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+        rel="stylesheet" 
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+        crossorigin="anonymous">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+        integrity= "sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
+        crossorigin="anonymous" defer></script>
+    <script src="js/main.js" defer></script>
     <title>Order Status</title>
 </head>
 <body>
+    <header>
+        <!--navbar set up for it to be usable on mobile and desktop with breakpoints.-->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html">Nanashi Merchandising Co.</a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="../index.html">Home</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="shopping.html">Shopping Cart</a></li>
+                        <li class="nav-item"><a class="nav-link" href="orderstatus.html">Order Status</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                        <!--Settings Button - a pop up widget from the right side of the screen with settings-->
+                        <li class="nav-item"><img class = "img-thumbnail" style="width: 40px; height: 40px; object-fit: cover;"src="assets/images/placeholder.png" alt="Placeholder Picture"></li>
+                        <!--Profile Button - a pop up widget from the right side of the screen with profile options-->
+                        <li class="nav-item"><img class = "img-thumbnail" style="width: 40px; height: 40px; object-fit: cover;"src="assets/images/placeholder.png" alt="Placeholder Picture"></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </nav>
+    </header>
 <main>
     <h1>Order Status</h1>
     <p id="no-orders">You have no past orders</p>
     <ul id="order-list"></ul>
+    <!--Order Status Page-->
+    <article id = "Order_Status_Page">
+        <!--Past Orders-->
+        <!--Column 1 Row 1-->
+        <!--Orders List-->
+        <ol>
+            <!--Header-->
+            <!--Column 1 Row 1-->
+            <!--1 Column max, unlimited Rows-->
+            <li>
+                <h2>Order</h2>
+                <h2>Description</h2>
+                <h2>Quantity</h2>
+                <h2>Price Paid</h2>
+                <h2>Location/Delivered</h2>
+                <h2>Suspected Arrival Date/Date Arrived</h2>
+            </li>
+            <!--Scrollable Orders-->
+            <!--Column 1 Row 2-->
+            <li class = "Order_Item">
+                <!--item image-->
+                <img src="assets/images/placeholder.png" alt="Placeholder Picture">
+                <!--item name description-->
+                <h2>Item Name</h2>
+                <p>Item Description</p>
+                <p>Quantity</p>
+                <p>Price Paid</p>
+                <p>Location/Delievered</p>
+                <p>Suspected Arrival Date/Date Arrived</p>
+            </li>
+        </ol>
+        <!--Items-->
+        <!--Column 2 Row 1-->
+        <!--1 Column Max, Unlimited Rows-->
+        <ol>
+            <!--Column 1 Row 1-->
+            <li class = "Product">
+                <!--item image-->
+                <img src="assets/images/placeholder.png" alt="Placeholder Picture">
+                <!--item name description-->
+                <h2>Item Name</h2>
+                <p>Item Description</p>
+            </li>
+            <!--Column 1 Row 2-->
+            <li class = "Product">
+                <!--item image-->
+                <img src="assets/images/placeholder.png" alt="Placeholder Picture">
+                <!--item name description-->
+                <h2>Item Name</h2>
+                <p>Item Description</p>
+            </li>
+        </ol>
+    </article>
 </main>
 </body>
 </html>
