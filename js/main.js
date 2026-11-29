@@ -433,7 +433,9 @@ function renderCart() {
     }
     const cart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY)) || [];
     const emptyMessage = document.querySelector('#empty-cart');
+    const totalDisplay = document.querySelector('#cart-total');
     list.replaceChildren();
+    let cartTotal = 0;
 
     cart.forEach(item => {
         const cartItem = document.createElement('li');
@@ -454,7 +456,9 @@ function renderCart() {
         quantity.textContent = `Quantity: ${item.quantity}`;
 
         const paidPrice = document.createElement('p');
-        paidPrice.textContent = `Price: $${item.price.toFixed(2)}`;
+        const itemTotal = item.price * item.quantity;
+        cartTotal += itemTotal;
+        paidPrice.textContent = `Item total: $${itemTotal.toFixed(2)} ($${item.price.toFixed(2)} each)`;
         
         cartItem.appendChild(image);
         cartItem.appendChild(name);
@@ -465,6 +469,9 @@ function renderCart() {
     });
     if (emptyMessage) {
         emptyMessage.hidden = cart.length > 0;
+    }
+    if (totalDisplay) {
+        totalDisplay.textContent = `Cart total: $${cartTotal.toFixed(2)}`;
     }
 }
 renderCart();
@@ -516,6 +523,9 @@ function renderOrders() {
 
         const date = document.createElement('p');
         date.textContent = `Placed At: ${order.placedAt}`;
+
+        const status = document.createElement('p');
+        status.textContent = `Status: ${order.status || 'processing'}`;
 
         const totalPrice = document.createElement('p');
         totalPrice.textContent = `Total Price Paid: $${order.totalPricePaid.toFixed(2)}`;
@@ -573,7 +583,7 @@ function renderOrders() {
             itemsList.appendChild(itemOrdered);
         });
 
-        orderItem.append(title, date, itemsList, totalPrice);
+        orderItem.append(title, date, status, itemsList, totalPrice);
         list.appendChild(orderItem);
     });
 }
@@ -586,7 +596,10 @@ if (placeOrderButton) {
 
 const resetStorageButton = document.querySelector('#reset');
 if (resetStorageButton) {
-    resetStorageButton.addEventListener('click', () => localStorage.clear());
+    resetStorageButton.addEventListener('click', () => {
+        localStorage.removeItem(CART_STORAGE_KEY);
+        localStorage.removeItem(ORDERS_STORAGE_KEY);
+    });
     resetStorageButton.addEventListener('click', renderCart);
     resetStorageButton.addEventListener('click', renderOrders);
 }
