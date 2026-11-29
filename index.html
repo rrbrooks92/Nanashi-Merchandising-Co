@@ -6,16 +6,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
-        rel="stylesheet" 
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
-        crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 
     <link rel="stylesheet" href="css/style.css">
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
-        integrity= "sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
-        crossorigin="anonymous" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"
+        defer></script>
     <script src="js/main.js" defer></script>
 
     <title>Nanashi Merchandising Co.</title>
@@ -27,62 +25,101 @@
 
     <header>
         <!--navbar set up for it to be usable on mobile and desktop with breakpoints.-->
-        <nav class="navbar navbar-expand-lg navbar-light bg-light">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="index.html">Nanashi Merchandising Co.</a>
-
-                <button class="navbar-toggler" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#mainNavbar"
-                        aria-controls="mainNavbar" aria-expanded="false"
-                        aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <div class="collapse navbar-collapse" id="mainNavbar">
-                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                        <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
-                        </li>
-                        <li class="nav-item"><a class="nav-link" href="html-sub/shopping.html">Shopping Cart</a></li>
-                        <li class="nav-item"><a class="nav-link" href="html-sub/orderstatus.html">Order Status</a></li>
-                        <li class="nav-item"><a class="nav-link" href="html-sub/about.html">About Us</a></li>
-                        <!--Settings Button - a pop up widget from the right side of the screen with settings-->
-                        <li class="nav-item"><img class = "img-thumbnail" style="width: 40px; height: 40px; object-fit: cover;"src="assets/images/placeholder.png" alt="Placeholder Picture"></li>
-                        <!--Profile Button - a pop up widget from the right side of the screen with profile options-->
-                        <li class="nav-item"><img class = "img-thumbnail" style="width: 40px; height: 40px; object-fit: cover;"src="assets/images/placeholder.png" alt="Placeholder Picture"></li>
-                    </ul>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#">Nanashi Merchandising Co.</a>
+                <div class="navbar-nav" id="nav-tab" role="tablist">
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#Welcome_Page"
+                        type="button">Home</button>
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#Cart" type="button">Cart</button>
+                    <button class="nav-link d-none" data-bs-toggle="tab" data-bs-target="#Item_Page" type="button">Item
+                        Page</button>
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#Order_Status_Page"
+                        type="button">Order Status Page</button>
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#About_Us_Page" type="button">About
+                        Us</button>
                 </div>
             </div>
         </nav>
-    </nav>
     </header>
+    <main class="container-fluid flex-grow-1 tab-content">
+        <!--Page content - changes dynamically-->
+        <!--Welcome Page-->
+        <article class="tab-pane fade show active" id="Welcome_Page">
+            <!--Column 1 Row 1-->
+            <!--Welcome Text-->
+            <h1 class="row">Welcome to Nanashi Merchandising Co.!</h1>
+            <!--Column 1 Row 2-->
+            <!--Scrollable Horizontal Block List of Popular Products-->
+            <!--1 Row, Limited Columns that loop back to beginning of list-->
+            <ol class="row flex-nowrap overflow-scroll" id="main-products">
+            </ol>
+            <!--Column 1 Row 3-->
+            <!--Scollable Vertical Block List of Companies that use us-->
+            <!--2 Columns max, Unlimited Rows-->
+            <ol class="row" id="companies"></ol>
+        </article>
 
-    <!--Page content - changes dynamically-->
-    <!--Welcome Page-->
-    <article class = "container-fluid" id = "Welcome_Page">
-        <!--Column 1 Row 1-->
-        <!--Welcome Text-->
-        <h1 class = "row">Welcome to Nanashi Merchandising Co.!</h1>
-        <!--Column 1 Row 2-->
-        <!--Scrollable Horizontal Block List of Popular Products-->
-        <!--1 Row, Limited Columns that loop back to beginning of list-->
-        <ul class = "row flex-nowrap overflow-scroll" id="main-products">
-        </ul>
-        <!--Column 1 Row 3-->
-        <!--Scollable Vertical Block List of Companies that use us-->
-        <!--2 Columns max, Unlimited Rows-->
-        <ol class = "row justify-content-center" id="companies"></ol>
-    </article>
+        <!--Shopping Page-->
+        <article class="tab-pane fade" id="Cart">
+            <h1 class="row">Shopping Cart</h1>
+            <p class="row" id="empty-cart">Your cart is empty.</p>
+            <ol class ="row" id="cart-items"></ol>
+            <button class="row" id="place-order" type="button">Place Order</button>
+            <ol class="row shopping-products"></ol>
+        </article>
 
-    <!--Shopping Page-->
-    <article class = "container-fluid" id = "Shopping_Page">
-    <!--Scrollable vertical view of all products-->
-    <!--4 Columns max, unlimited Rows-->
-    <ol class = "row justify-content-center" id="shopping-products"></ol>
+        <!--Item Page-->
+        <article class="tab-pane fade" id="Item_Page">
+            <ol class="row" id="item">
+            </ol>
+            <!--other items-->
+            <!--Column 1 Row 2-->
+            <!--scrollable vertical view of other items-->
+            <!--2 Column max, unlimited Row-->
+            <!--Column 1 Row 1-->
+            <ol class="row shopping-products">
+            </ol>
+            <!--Order form - maximizes to pop up form from bottom of screen-->
+            <!--this is the info in the form that pops up, but before then the whole form acts like a button for the pop up-->
+            <!--Column 2 Row 1-->
+            <form class="Order_From">
+                <!--Exit Button-->
+                <!--Item Information - Img, name, description-->
+                <!--Quantity-->
+                <!--Add to Cart/Submit Button-->
+            </form>
+        </article>
 
+        <!--Order Status Page-->
+        <article class="tab-pane fade" id="Order_Status_Page">
+            <h1 class="row">Order Status</h1>
+            <button class="row" id="reset">Reset Orders and Cart</button>
+            <p class="row" id="no-orders">You have no past orders</p>
+            <!--Past Orders-->
+            <!--Column 1 Row 1-->
+            <!--Orders List-->
+            <ol class="row" id="order-list">
+            </ol>
+            <!--Items-->
+            <!--Column 2 Row 1-->
+            <!--1 Column Max, Unlimited Rows-->
+            <ol class="row shopping-products"></ol>
+        </article>
+
+        <!--About Us Page-->
+        <article class="tab-pane fade" id="About_Us_Page">
+            <!--Column 1 Row 1-->
+            <!--Company Logo-->
+            <img src="assets/images/placeholder.png" alt="Placeholder Picture">
+            <!--Wrapped About us Text-->
+            <p>About Us Text</p>
+        </article>
+
+    </main>
     <!--footer-->
     <!--Shown on all pages, Contact Information, About Us Link-->
-    <footer>
+    <footer class="bg-dark text-light pt-5 pb-4 mt-auto">
         <!--Contact info-->
         <p>Contact Information</p>
         <!--About Us Link-->

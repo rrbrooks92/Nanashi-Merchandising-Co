@@ -18,13 +18,15 @@ class ProductItem {
         id,
         name, 
         images = [], 
-        description
+        description,
+        price
     ) 
     { 
         this.id = id;
         this.name = name;
         this.images = images; //nested images srcs and alts
         this.description = description;
+        this.price = price;
     }
 
     //adds 1 images src and alt
@@ -38,7 +40,7 @@ class ProductItem {
 }
 
 //keeping Products[0] as placeholder, always
-const Products = [
+const mainProducts = [
     new ProductItem(
         'Placeholder Item',
         'Item Name',
@@ -48,28 +50,67 @@ const Products = [
                 alt: 'Placeholder Picture'
             }
         ], 
-        'Item Description' 
+        'Item Description',
+        0
     )
 ];
 
-// this function adds a product to the array of products,
-function addProduct(newId, newName, newImages, newDescription) {
-    if (!newId || !newName || !newImages || !newDescription) {
+//keeping Products[0] as placeholder, always
+const allProducts = [
+    new ProductItem(
+        'Placeholder Item',
+        'Item Name',
+        [
+            {
+                src: 'assets/images/placeholder.png', 
+                alt: 'Placeholder Picture'
+            }
+        ], 
+        'Item Description',
+        0
+    )
+];
+
+//this function adds a product to the array of products,
+function addProduct(productList, newId, newName, newImages, newDescription, newPrice) {
+    if (!newId || !newName || !newImages || !newDescription || !newPrice) {
         console.log('this is the placeholder product, please input arguments');
         return;
 }
 
-const productExists = Products.some(product => 
+//check all products
+const productAllExists = allProducts.some(product => 
     product.id === newId
 );
 
-if (productExists) {
+//check main products
+const productMainExists = mainProducts.some(product => 
+    product.id === newId
+);
+
+//if product exists at all
+if (productAllExists) {
     console.log(`Product ${newName} already exists`);
     return;
 }
 
-const product = new ProductItem(newId, newName, newImages, newDescription);
-    Products.push(product);}
+//if product doesn't exist
+if (!productAllExists) {const product = new ProductItem(newId, newName, newImages, newDescription, newPrice);
+    allProducts.push(product);}
+
+//if product exists at all
+if (productMainExists) {
+    console.log(`Product ${newName} already exists`);
+    return;
+}
+
+//if product is being added to popular list
+const productListIsMain = mainProducts.every((value, index) => value === productList[index]);
+
+//if product isn't popular, but is desired to be popular
+if (!productMainExists && productListIsMain) {const product = new ProductItem(newId, newName, newImages, newDescription, newPrice);
+    mainProducts.push(product);}
+}
 
 
 //Render a product on the main-page catalog.
@@ -84,6 +125,7 @@ function renderMainProduct(product) {
 
     image.src = product.images[0].src;
     image.alt = product.images[0].alt;
+    image.className ="float-start me-4 mb-2";
 
     const name = document.createElement('h2');
     name.textContent = product.name;
@@ -91,28 +133,40 @@ function renderMainProduct(product) {
     const description = document.createElement('p');
     description.textContent = product.description;
 
+    const price = document.createElement('p');
+    price.textContent = `$${product.price.toFixed(2)}`;
+
     const addButton = document.createElement('button');
     addButton.type = 'button';
-    addButton.textContent = 'Add to Cart';
-    addButton.addEventListener('click', () => addToCart(product));
+    addButton.textContent = 'View Item';
+    addButton.addEventListener('click', () => renderItem(product));
+    addButton.addEventListener('click', () => {renderItem(product);
+        const trigger = document.querySelector(
+            '#nav-tab button[data-bs-target="#Item_Page"]'
+        );
+        bootstrap.Tab.getOrCreateInstance(trigger).show();
+    });
     item.appendChild(image);
     item.appendChild(name);
     item.appendChild(description);
+    item.appendChild(price);
     item.appendChild(addButton);
     list.appendChild(item);
 }
 
 function renderShopProduct(product) {
-    const list = document.querySelector('#shopping-products');
+    const list = document.querySelectorAll('.shopping-products');
         if (!list) {
             return;
         }
+    list.forEach((productItem) => {
     const item = document.createElement('li');
     item.className = 'Product col-3';
     const image = document.createElement('img');
 
     image.src = product.images[0].src;
     image.alt = product.images[0].alt;
+    image.className ="float-start me-4 mb-2";
 
     const name = document.createElement('h2');
     name.textContent = product.name;
@@ -120,16 +174,87 @@ function renderShopProduct(product) {
     const description = document.createElement('p');
     description.textContent = product.description;
 
+    const price = document.createElement('p');
+    price.textContent = `$${product.price.toFixed(2)}`;
+
+    const addButton = document.createElement('button');
+    addButton.type = 'button';
+    addButton.textContent = 'View Item';
+    addButton.addEventListener('click', () => {renderItem(product);
+        const trigger = document.querySelector(
+            '#nav-tab button[data-bs-target="#Item_Page"]'
+        );
+        bootstrap.Tab.getOrCreateInstance(trigger).show();
+    });
+    item.appendChild(image);
+    item.appendChild(name);
+    item.appendChild(description);
+    item.appendChild(price);
+    item.appendChild(addButton);
+    productItem.appendChild(item);
+    });
+}
+
+function renderItem(product) {
+    const list = document.querySelector('#item');
+        if (!list) {
+            return;
+        }
+
+    list.replaceChildren();
+
+    const item = document.createElement('li');
+    item.className = "col-12";
+    const image = document.createElement('img');
+
+    image.className = "enlarged";
+    image.src = product.images[0].src;
+    image.alt = product.images[0].alt;
+    
+
+    const imageList = document.createElement('li');
+    imageList.className = "itemList d-flex overflow-auto row";
+
+    product.images.forEach((image) => {
+        const imageThumb = document.createElement('img');
+
+        imageThumb.className="thumbnail";
+        imageThumb.src = image.src;
+        imageThumb.alt = image.alt;
+        imageList.append(imageThumb);
+    });
+
+    const name = document.createElement('h2');
+    name.textContent = product.name;
+    
+    const description = document.createElement('p');
+    description.textContent = product.description;
+
+    const price = document.createElement('p');
+    price.textContent = `$${product.price.toFixed(2)}`;
+
     const addButton = document.createElement('button');
     addButton.type = 'button';
     addButton.textContent = 'Add to Cart';
     addButton.addEventListener('click', () => addToCart(product));
     item.appendChild(image);
+    item.appendChild(imageList);
     item.appendChild(name);
     item.appendChild(description);
+    item.appendChild(price);
     item.appendChild(addButton);
     list.appendChild(item);
 }
+
+//List of Companies
+//Format of Company
+//Company[
+//  Image,
+//  Name,
+//  Description
+//]
+//Tag Calls
+//Company - ".Company"
 
 /*adding companies*/
 class Company {
@@ -144,15 +269,6 @@ class Company {
         this.name = name;
         this.image = image; //image src and alt
         this.description = description;
-    }
-
-    //adds 1 images src and alt
-    addImage(
-        src, 
-        alt
-    ) 
-    {
-        this.images.push({src, alt});
     }
 }
 
@@ -178,7 +294,7 @@ function addCompany(newId, newImage, newName, newDescription) {
         return;
 }
 
-const companyExists = Company.some(company => 
+const companyExists = Companies.some(company => 
     company.id === newId
 );
 
@@ -200,11 +316,12 @@ function renderCompany(company) {
             return;
         }
     const item = document.createElement('li');
-    item.className = 'Company col-6';
+    item.className = 'Company col-5';
     const image = document.createElement('img');
 
     image.src = company.image[0].src;
     image.alt = company.image[0].alt;
+    image.className ="float-start me-4 mb-2";
 
     const name = document.createElement('h2');
     name.textContent = company.name;
@@ -218,48 +335,64 @@ function renderCompany(company) {
     list.appendChild(item);
 }
 
-// this is for manually adding products, i threw some pictures in to test it, we can delete them later.
+//manually adding new products and companies to store, since no database exists
 addProduct(
+    mainProducts,
     'test-alpha',
     'Test Alpha',
     [{ src: 'assets/images/1402431.png', alt: 'Alert.' }],
-    'this is a regularly scheduled broadcast of the emergency alert system. this is only a test. if this had been an actual emergency, you would have been instructed where to tune in your area for news and official information.'
+    'this is a regularly scheduled broadcast of the emergency alert system. this is only a test. if this had been an actual emergency, you would have been instructed where to tune in your area for news and official information.',
+    480
 );
 
 addProduct(
+    allProducts,
     'test-beta',
     'Test Beta',
     [{ src: 'assets/images/image.png', alt: 'Test Beta' }],
-    'Second description'
+    'Second description',
+    90
 );
 addProduct(
+    allProducts,
     'test-gamma',
     'Test Gamma',
     [{ src: 'assets/images/tim.png', alt: 'Test Gamma' }],
-    'Third description'
+    'Third description',
+    5
 );
 addProduct(
+    mainProducts,
     'test-delta',
     'Test Delta',
     [{ src: 'assets/images/1251757.jpg', alt: 'The Fourth Wah.' }],
-    'Fourth description'
+    'Fourth description',
+    4
 );
-// the breakpoint you set up for the grid is working perfectly. 
 addProduct(
+    mainProducts,
     'test-epsilon',
     'Test Epsilon',
     [{ src: 'assets/images/51757.jpg', alt: 'Test Epsilon ' }],
-    'Fifth description'
+    'Fifth description',
+    10
 );
 /*Rendering items to store, default to placeholder if field is empty*/
-for (const product of Products) {
-    if (Products.length > 1) {
-        if (product !== Products[0]) {
-    renderMainProduct(product);
-    renderShopProduct(product);}
+for (const product of mainProducts) {
+    if (mainProducts.length > 1) {
+        if (product !== mainProducts[0]) {
+    renderMainProduct(product);}
     }
     else {renderMainProduct(product);
-        renderShopProduct(product);
+    }
+}
+//rendering all products in shopping page
+for (const product of allProducts) {
+    if (allProducts.length > 1) {
+        if (product !== allProducts[0]) {
+    renderShopProduct(product);}
+    }
+    else {renderShopProduct(product);
     }
 }
 /*Rendering Companies to Welcome Page*/
@@ -285,11 +418,12 @@ function addToCart(product) {
             name: product.name,
             images: product.images,
             description: product.description,
-            alt: product.images[0].alt,
-            quantity: 1
+            quantity: 1,
+            price: product.price
         });
     }
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    renderCart();
 }
 
 function renderCart() {
@@ -302,11 +436,13 @@ function renderCart() {
     list.replaceChildren();
 
     cart.forEach(item => {
-        const row = document.createElement('li');
-
+        const cartItem = document.createElement('li');
+        cartItem.className = "Product col-12";
         const image = document.createElement('img');
-        image.src = `../${item.images[0].src}`;
-        image.alt = item.alt;
+
+        image.src = item.images[0].src;
+        image.alt = item.images[0].alt;
+        image.className ="float-start me-4 mb-2";
 
         const name = document.createElement('h2');
         name.textContent = item.name;
@@ -316,18 +452,21 @@ function renderCart() {
 
         const quantity = document.createElement('p');
         quantity.textContent = `Quantity: ${item.quantity}`;
+
+        const paidPrice = document.createElement('p');
+        paidPrice.textContent = `Price: $${item.price.toFixed(2)}`;
         
-        row.appendChild(image);
-        row.appendChild(name);
-        row.appendChild(description);
-        row.appendChild(quantity);
-        list.appendChild(row);
+        cartItem.appendChild(image);
+        cartItem.appendChild(name);
+        cartItem.appendChild(description);
+        cartItem.appendChild(quantity);
+        cartItem.appendChild(paidPrice);
+        list.appendChild(cartItem);
     });
     if (emptyMessage) {
         emptyMessage.hidden = cart.length > 0;
     }
 }
-
 renderCart();
 // listener for the place order button.
 const ORDERS_STORAGE_KEY = 'nanashi_orders'; 
@@ -339,18 +478,21 @@ function placeOrder() {
     }
 
 const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
+let totalPrice = 0;
+cart.forEach((item) => totalPrice += item.price * item.quantity);
 
 orders.unshift({
     id: `order-${Date.now()}`,
     items: cart,
     status: 'processing',
-    placedAt: new Date().toLocaleString()
+    placedAt: new Date().toLocaleString(),
+    totalPricePaid: totalPrice
 });
 
 localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
 localStorage.removeItem(CART_STORAGE_KEY);
 localStorage.setItem(CART_STORAGE_KEY, '[]');
-window.location.href = 'orderstatus.html';
+renderOrders();
 }
 
 function renderOrders() {
@@ -369,33 +511,69 @@ function renderOrders() {
 
     orders.forEach(order => {
         const orderItem = document.createElement('li');
-
         const title = document.createElement('h2');
         title.textContent = `Order ID: ${order.id}`;
 
         const date = document.createElement('p');
         date.textContent = `Placed At: ${order.placedAt}`;
 
-        const itemsList = document.createElement('ul');
+        const totalPrice = document.createElement('p');
+        totalPrice.textContent = `Total Price Paid: $${order.totalPricePaid.toFixed(2)}`;
+
+        const orderTitle = document.createElement('li');
+        orderTitle.className = "Ordered_Item d-flex";
+        const orderImage = document.createElement('h2');
+        orderImage.className = 'col-4';
+        orderImage.textContent = 'Item Image';
+        const orderName = document.createElement('h2');
+        orderName.className = 'col-4';
+        orderName.textContent = 'Item Name';
+        const orderDescription = document.createElement('h2');
+        orderDescription.className = 'col-4';
+        orderDescription.textContent = 'Item Description';
+        const orderQuantity = document.createElement('h2');
+        orderQuantity.className = 'col-4';
+        orderQuantity.textContent = 'Quantity';
+        const orderPricePaid = document.createElement('h2');
+        orderPricePaid.className = 'col-4';
+        orderPricePaid.textContent = 'Price Paid';
+        
+        orderTitle.append(orderImage, orderName, orderDescription, orderQuantity, orderPricePaid);
+
+        const itemsList = document.createElement('ol');
+        itemsList.className = "Ordered_Items overflow-scroll flex-nowrap justify-content-between text-center"
+        itemsList.appendChild(orderTitle);
 
         order.items.forEach(item => {
-            const row = document.createElement('li');
-
+            const itemOrdered = document.createElement('li');
+            itemOrdered.className = "Ordered_Item d-flex";
             const image = document.createElement('img');
-            image.src = `../${item.images[0].src}`;
-            image.alt = item.alt;
 
-            const name = document.createElement('h3');
+            image.src = item.images[0].src;
+            image.alt = item.images[0].alt;
+            image.className = 'col-4';
+
+            const name = document.createElement('h2');
             name.textContent = item.name;
+            name.className = 'col-4';
+
+            const description = document.createElement('p');
+            description.textContent = item.description;
+            description.className = 'col-4';
 
             const quantity = document.createElement('p');
             quantity.textContent = `Quantity: ${item.quantity}`;
+            quantity.className = 'col-4';
 
-            row.append(image, name, quantity);
-            itemsList.appendChild(row);
+            const pricePaid = document.createElement('p');
+            pricePaid.textContent = `Price Paid per Item: $${item.price.toFixed(2)}`;
+            pricePaid.className = 'col-4';
+
+            itemOrdered.append(image, name, description, quantity, pricePaid);
+            itemsList.appendChild(itemOrdered);
         });
 
-        orderItem.append(title, date, itemsList);
+        orderItem.append(title, date, itemsList, totalPrice);
         list.appendChild(orderItem);
     });
 }
@@ -403,16 +581,14 @@ function renderOrders() {
 const placeOrderButton = document.querySelector('#place-order');
 if (placeOrderButton) {
     placeOrderButton.addEventListener('click', placeOrder);
+    placeOrderButton.addEventListener('click', renderCart);
+}
+
+const resetStorageButton = document.querySelector('#reset');
+if (resetStorageButton) {
+    resetStorageButton.addEventListener('click', () => localStorage.clear());
+    resetStorageButton.addEventListener('click', renderCart);
+    resetStorageButton.addEventListener('click', renderOrders);
 }
 
 renderOrders();
-
-//List of Companies
-//Format of Company
-//Company[
-//  Image,
-//  Name,
-//  Description
-//]
-//Tag Calls
-//Company - ".Company"

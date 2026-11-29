@@ -1,44 +1,85 @@
-#shopping-products,
+.shopping-products,
+#cart-items,
 #companies{
     overflow-y: scroll;
     overflow-x: hidden;
 }
 
-#shopping-products,
-#main-products {
+.shopping-products,
+#main-products, 
+#cart-items,
+#companies,
+#order-list,
+.Ordered_Items li,
+#item{
     gap: 1.5rem;
     list-style: none;
     padding: 1rem;
 }
 
-#shopping-products .Product,
-#main-products .Product {
+.Product,
+.Company,
+#order-list,
+.itemList{
     border: 1px solid #ddd;
     border-radius: 8px;
     padding: 1rem;
 }
 
-#shopping-products .Product img,
-#main-products .Product img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-}
-
-#companies{
-    padding: 1rem;
-    list-style: none;
-    gap: 1.5rem;
-}
-
-#companies .Company img{
+.Product img, 
+.Company img{
     width: 10rem;
     height: 10rem;
     object-fit: cover;
 }
 
+.thumbnail{
+    width: 5rem;
+    height: 5rem;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.enlarged{
+    width: 20rem;
+    height: 20rem;
+    object-fit: cover;
+    padding: 1rem;
+}
+
+.Ordered_Items p, .Ordered_Items h2, .Ordered_Items img{
+    width: 10rem;
+    height: 10rem;
+    overflow: hidden;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.Ordered_Items{
+    overflow-y: scroll;
+    overflow-x: scroll;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+h1 {
+    gap: 2rem;
+    padding: 1.5rem;
+}
+
+h2 {
+    gap: 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
 @media (max-width: 768px) {
-    #shopping-products,
+    .shopping-products,
     #main-products {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
