@@ -278,12 +278,12 @@ const Companies = [
         'Placeholder Company',
         [
             {
-                src: 'assets/images/placeholder.png', 
+                src: 'assets/images/companylogo.png', 
                 alt: 'Placeholder Picture'
             }
         ], 
-        'Company Name',
-        'Company Description' 
+        'Kadokawa animation',
+        '*disclaimer: this company is not affiliated with us, this is a placeholder company for demonstration purposes only*' 
     )
 ];
 
@@ -339,42 +339,43 @@ function renderCompany(company) {
 addProduct(
     mainProducts,
     'test-alpha',
-    'Test Alpha',
-    [{ src: 'assets/images/1402431.png', alt: 'Alert.' }],
-    'this is a regularly scheduled broadcast of the emergency alert system. this is only a test. if this had been an actual emergency, you would have been instructed where to tune in your area for news and official information.',
+    'Art of Inanis',
+    [{ src: 'assets/images/1402431.png', alt: 'Art of Inanis, a popular Vtuber that does art' }],
+    'Art by CoCoKiller.',
     480
 );
 
 addProduct(
     allProducts,
     'test-beta',
-    'Test Beta',
-    [{ src: 'assets/images/image.png', alt: 'Test Beta' }],
-    'Second description',
+    'Plush toy',
+    [{ src: 'assets/images/Plush.jpg', alt: 'picture of a plush toy, from an anime produced by Kadokawa' }],
+    'Example of a plush our company could produce.',
     90
 );
 addProduct(
     allProducts,
     'test-gamma',
-    'Test Gamma',
-    [{ src: 'assets/images/tim.png', alt: 'Test Gamma' }],
-    'Third description',
-    5
+    'Stark figurine',
+    [{ src: 'assets/images/Stark.jpg', alt: 'A figurine of Stark from a Frieren: Beyond Journeys End' }],
+    'Anime Figures are a popular item for merchandising, and this is an example of one we could produce.',
+    45
 );
 addProduct(
     mainProducts,
     'test-delta',
-    'Test Delta',
+    'The Fourth Wah',
     [{ src: 'assets/images/1251757.jpg', alt: 'The Fourth Wah.' }],
-    'Fourth description',
+    'Fan art',
     4
 );
+// fan art was made by someone who goes by allwifeman on X.
 addProduct(
     mainProducts,
     'test-epsilon',
-    'Test Epsilon',
-    [{ src: 'assets/images/51757.jpg', alt: 'Test Epsilon ' }],
-    'Fifth description',
+    'Acylic Stand',
+    [{ src: 'assets/images/AcrylicStand.png', alt: 'Test Epsilon ' }],
+    'Acylic Stand of a character from a popular anime series.',
     10
 );
 /*Rendering items to store, default to placeholder if field is empty*/
