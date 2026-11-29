@@ -59,6 +59,29 @@ main.container-fluid {
     padding: clamp(1rem, 4vw, 3rem);
 }
 
+.welcome-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+.welcome-brand img {
+    display: block;
+    width: min(100%, 680px);
+    height: auto;
+}
+
+.welcome-brand h1 {
+    margin: 0;
+    padding: 0.5rem 1rem 1rem;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.75rem;
+}
+
 article.tab-pane > h1 {
     margin-bottom: 1rem;
     padding: 0.75rem 1rem 1rem;
