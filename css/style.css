@@ -61,6 +61,23 @@ main.container-fluid {
     padding: clamp(1rem, 4vw, 3rem);
 }
 
+#About_Us_Page {
+    text-align: center;
+}
+
+#About_Us_Page > img {
+    display: block;
+    width: min(100%, 680px);
+    height: auto;
+    margin: 0 auto 1.5rem;
+}
+
+#About_Us_Page > p {
+    max-width: 60rem;
+    margin: 0 auto 0.75rem;
+    line-height: 1.7;
+}
+
 .welcome-brand {
     display: flex;
     flex-direction: column;
