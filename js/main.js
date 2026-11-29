@@ -426,6 +426,13 @@ function addToCart(product) {
     renderCart();
 }
 
+function removeFromCart(productId) {
+    const cart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY)) || [];
+    const updatedCart = cart.filter(item => item.id !== productId);
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(updatedCart));
+    renderCart();
+}
+
 function renderCart() {
     const list = document.querySelector('#cart-items');
     if (!list) {
@@ -459,12 +466,20 @@ function renderCart() {
         const itemTotal = item.price * item.quantity;
         cartTotal += itemTotal;
         paidPrice.textContent = `Item total: $${itemTotal.toFixed(2)} ($${item.price.toFixed(2)} each)`;
+
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.className = 'remove-cart-item';
+        removeButton.textContent = 'Remove item';
+        removeButton.setAttribute('aria-label', `Remove ${item.name} from cart`);
+        removeButton.addEventListener('click', () => removeFromCart(item.id));
         
         cartItem.appendChild(image);
         cartItem.appendChild(name);
         cartItem.appendChild(description);
         cartItem.appendChild(quantity);
         cartItem.appendChild(paidPrice);
+        cartItem.appendChild(removeButton);
         list.appendChild(cartItem);
     });
     if (emptyMessage) {
