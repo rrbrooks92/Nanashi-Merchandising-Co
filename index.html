@@ -83,15 +83,24 @@
             <!--Column 1 Row 1-->
             <ol class="row shopping-products">
             </ol>
-            <!--Order form - maximizes to pop up form from bottom of screen-->
-            <!--this is the info in the form that pops up, but before then the whole form acts like a button for the pop up-->
-            <!--Column 2 Row 1-->
-            <form class="Order_From">
-                <!--Exit Button-->
-                <!--Item Information - Img, name, description-->
-                <!--Quantity-->
-                <!--Add to Cart/Submit Button-->
-            </form>
+            <div class="modal fade" id="orderForm" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modalLabel">Order Form</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <form id="order_form">
+                            <label for="quantity">Quantity:</label>
+                            <input type="number" id="quantity" name="quantity"/>
+                        </form>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button form="order_form" type="submit" class="btn btn-primary cartButton">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </article>
 
         <!--Order Status Page-->

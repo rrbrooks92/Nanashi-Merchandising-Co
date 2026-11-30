@@ -195,6 +195,7 @@ function renderShopProduct(product) {
     });
 }
 
+let selectedProduct = null;
 function renderItem(product) {
     const list = document.querySelector('#item');
         if (!list) {
@@ -233,10 +234,22 @@ function renderItem(product) {
     const price = document.createElement('p');
     price.textContent = `$${product.price.toFixed(2)}`;
 
+    selectedProduct = product;
+    const form = document.getElementById('order_form');
+    const modal = new bootstrap.Modal(document.getElementById('orderForm'));
     const addButton = document.createElement('button');
     addButton.type = 'button';
-    addButton.textContent = 'Add to Cart';
-    addButton.addEventListener('click', () => addToCart(product));
+    addButton.textContent = 'Order Item';
+    addButton.addEventListener('click', () => {
+        modal.show();
+    });
+    const cartButton = document.getElementById('order_form');
+    cartButton.addEventListener('submit', (event) => {
+        event.preventDefault(); 
+        addToCart(selectedProduct);
+        form.reset();
+        modal.hide();
+    });
     item.appendChild(image);
     item.appendChild(imageList);
     item.appendChild(name);
@@ -353,6 +366,7 @@ addProduct(
     'Example of a plush our company could produce.',
     90
 );
+allProducts.every((product) => { if (product.name === 'test-beta') {let productItem = product; productItem.addImage('jason.jpg', 'picture of a plush Jason Todd produced by DC Comics, with an overfilled chest');}})
 addProduct(
     allProducts,
     'test-gamma',
@@ -410,16 +424,17 @@ const CART_STORAGE_KEY = 'nanashi_cart';
 
 function addToCart(product) {
     const cart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY)) || [];
+    const givenQuantity = document.getElementById('quantity').value;
     const existingItem = cart.find(item => item.id === product.id);
     if (existingItem) {
-        existingItem.quantity += 1;
+        existingItem.quantity += parseInt(givenQuantity, 10);
     } else {
         cart.push({
             id: product.id,
             name: product.name,
             images: product.images,
             description: product.description,
-            quantity: 1,
+            quantity: parseInt(givenQuantity, 10),
             price: product.price
         });
     }
