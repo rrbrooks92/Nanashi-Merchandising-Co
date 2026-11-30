@@ -362,11 +362,10 @@ addProduct(
     allProducts,
     'test-beta',
     'Plush toy',
-    [{ src: 'assets/images/Plush.jpg', alt: 'picture of a plush toy, from an anime produced by Kadokawa' }],
+    [{ src: 'assets/images/Plush.jpg', alt: 'picture of a plush toy, from an anime produced by Kadokawa' }, {src: 'assets/images/jason.jpg', alt: 'picture of a plush Jason Todd produced by DC Comics, with an overfilled chest'}],
     'Example of a plush our company could produce.',
     90
 );
-allProducts.every((product) => { if (product.name === 'test-beta') {let productItem = product; productItem.addImage('jason.jpg', 'picture of a plush Jason Todd produced by DC Comics, with an overfilled chest');}})
 addProduct(
     allProducts,
     'test-gamma',
